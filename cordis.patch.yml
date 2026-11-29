@@ -1,0 +1,4 @@
+# dsh-zh-server bundle patch: the Host half registers tools and the panel API.
+- insert:
+    - id: zh-server
+      name: 'dsh-zh-server'

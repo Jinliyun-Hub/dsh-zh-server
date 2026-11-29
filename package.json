@@ -1,0 +1,59 @@
+{
+  "name": "dsh-zh-server",
+  "version": "0.1.1",
+  "description": "Turn a Minecraft modpack into a runnable server: detect version and loader, review mods, manage a removal library, install the core and write launch scripts. Pure Node.js, no EXE.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dsh-zh-server contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jinliyun-Hub/dsh-zh-server.git"
+  },
+  "homepage": "https://github.com/Jinliyun-Hub/dsh-zh-server#readme",
+  "bugs": {
+    "url": "https://github.com/Jinliyun-Hub/dsh-zh-server/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "minecraft",
+    "server",
+    "modpack"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.1 || >=0.2.1-rc.1 || >=0.2.2-rc.1"
+  },
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

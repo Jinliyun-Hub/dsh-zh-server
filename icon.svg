@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Server toolkit">
+  <defs>
+    <linearGradient id="zhs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b3a63"/>
+      <stop offset="100%" stop-color="#14203a"/>
+    </linearGradient>
+    <linearGradient id="zhs-bay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fa8ff"/>
+      <stop offset="100%" stop-color="#4b74e0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#zhs-bg)"/>
+  <rect x="11" y="13" width="42" height="16" rx="4" fill="url(#zhs-bay)"/>
+  <rect x="11" y="35" width="42" height="16" rx="4" fill="url(#zhs-bay)" opacity="0.82"/>
+  <g fill="#122042">
+    <rect x="16" y="18.5" width="14" height="2.6" rx="1.3"/>
+    <rect x="16" y="23.1" width="9" height="2.6" rx="1.3"/>
+    <rect x="16" y="40.5" width="14" height="2.6" rx="1.3"/>
+    <rect x="16" y="45.1" width="9" height="2.6" rx="1.3"/>
+  </g>
+  <circle cx="46" cy="20" r="3" fill="#49e0a5"/>
+  <circle cx="46" cy="42" r="3" fill="#ffce5c"/>
+  <rect x="11" y="13" width="42" height="16" rx="4" fill="none" stroke="#cfe0ff" stroke-opacity="0.35"/>
+  <rect x="11" y="35" width="42" height="16" rx="4" fill="none" stroke="#cfe0ff" stroke-opacity="0.25"/>
+</svg>

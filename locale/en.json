@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Server toolkit",
+    "description": "Turn a Minecraft modpack into a server: detects the version and loader, classifies mods, manages a custom removal library, installs the core and writes launch scripts and a report. Pure Node.js.",
+    "detail": "docs/DETAIL.md"
+  }
+}

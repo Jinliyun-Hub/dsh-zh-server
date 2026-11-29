@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "开服工具",
+    "description": "把 Minecraft 整合包一键转换成服务端：自动识别版本与加载器、分类 Mod、管理自制移除库、安装核心并生成启动脚本与报告。纯 Node.js 实现。",
+    "detail": "docs/DETAIL.md"
+  }
+}
