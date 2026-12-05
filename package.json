@@ -1,6 +1,6 @@
 {
   "name": "dsh-zh-server",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Turn a Minecraft modpack into a runnable server: detect version and loader, review mods, manage a removal library, install the core and write launch scripts. Pure Node.js, no EXE.",
   "type": "module",
   "license": "MIT",

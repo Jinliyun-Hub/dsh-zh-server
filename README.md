@@ -39,7 +39,7 @@ The panel is a single workspace, not a wizard: import or drop a modpack in the l
 - The removal library lives in `$DSH_HOME/zh-server/removal-library.json`, never in the plugin install directory.
 - The source modpack is read-only. Removed mods are moved to `<dest>/_removed/mods/` so you can restore them.
 
-## Known limitations (v0.1.5)
+## Known limitations (v0.1.6)
 
 - Forge 1.20.1 is the only path tested end to end. Other loaders are detected and have installers implemented, but not verified with real packs.
 - `.mrpack` archives that store no mods require network access to download listed files; failures are reported, not hidden.
