@@ -29,16 +29,17 @@ Install the package directory as a bundle in the current profile, for example wi
 4. Optionally open the advanced options for port, MOTD, download mirror and overwrite permission.
 5. Convert, watch progress and the last log lines, then open the report or the output folder.
 
-The panel has two views that share every piece of state: **Simple view** (default) is a three-step flow — pick modpack, mod strategy, generate output — and **Detailed view** shows the five KPIs, the mod list, conversion settings and the run log. Switching views never cancels a running conversion or resets the source, output, mods, library rules, options or progress. The removal library is opened from the top action in both views; it is not a card inside either view.
+The panel is a single workspace, not a wizard: import or drop a modpack in the left card, review the scrollable mod list and run log, and use the right-hand conversion panel for the removal strategy, memory/loader, server options, output folder, progress and start/dry-run actions. The top actions open the removal library, the output folder and the report. The mod list scrolls inside its own card so the run log stays visible; the removal library is a top action, not a permanent card.
 
 ## Data and privacy
 
 - The panel and the default conversion use the local Host service.
-- Only the **AI decides** strategy calls the configured model, only after an explicit action, and sends a compact manifest (file name, mod ID, side hint) — never jar contents. Suggestions are applied only after you ask for them.
+- For Forge and NeoForge, the modern server launches through `run.sh` / `run.bat` or the args files instead of a root `server.jar`. The converter also writes a small root `server.jar` adapter for hosting panels that only run `java -jar server.jar`; it forwards to the generated launch script and contains no game code.
+- Only explicit AI actions call the configured model for removal suggestions. The loader review also runs automatically when local loader/version detection is incomplete and a default model is available; high-confidence results are applied, lower-confidence results wait for confirmation. Both paths send pack metadata and the mod manifest, never jar contents.
 - The removal library lives in `$DSH_HOME/zh-server/removal-library.json`, never in the plugin install directory.
 - The source modpack is read-only. Removed mods are moved to `<dest>/_removed/mods/` so you can restore them.
 
-## Known limitations (v0.1.1)
+## Known limitations (v0.1.5)
 
 - Forge 1.20.1 is the only path tested end to end. Other loaders are detected and have installers implemented, but not verified with real packs.
 - `.mrpack` archives that store no mods require network access to download listed files; failures are reported, not hidden.

@@ -41,6 +41,33 @@ test('analyze a CurseForge instance directory', async () => {
   fs.rmSync(root, { recursive: true, force: true })
 })
 
+test('analyze a PCL version JSON using --fml launch arguments', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zh-pcl-'))
+  const versionDir = path.join(root, 'versions', 'MyPack')
+  fs.mkdirSync(versionDir, { recursive: true })
+  fs.writeFileSync(path.join(versionDir, 'MyPack.json'), JSON.stringify({
+    id: 'MyPack',
+    type: 'release',
+    mainClass: 'cpw.mods.bootstraplauncher.BootstrapLauncher',
+    arguments: {
+      game: [
+        '--launchTarget', 'forgeclient',
+        '--fml.forgeVersion', '47.4.28',
+        '--fml.mcVersion', '1.20.1',
+        '--fml.forgeGroup', 'net.minecraftforge',
+      ],
+    },
+  }))
+  fs.mkdirSync(path.join(versionDir, 'mods'), { recursive: true })
+  const analysis = await analyzePack(versionDir)
+  assert.equal(analysis.kind, 'instance')
+  assert.equal(analysis.minecraft, '1.20.1')
+  assert.equal(analysis.loader, 'forge')
+  assert.equal(analysis.loaderVersion, '47.4.28')
+  assert.ok(analysis.confidence >= 0.8)
+  fs.rmSync(root, { recursive: true, force: true })
+})
+
 test('analyze a zipped Modrinth pack with listed (not stored) mods', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zh-mrpack-'))
   const file = path.join(root, 'pack.mrpack')

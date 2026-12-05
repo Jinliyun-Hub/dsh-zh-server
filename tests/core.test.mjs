@@ -195,7 +195,9 @@ test('user_jvm_args applies memory but keeps real edits', async () => {
   fs.writeFileSync(path.join(dir3, 'user_jvm_args.txt'), '-Xmx2G\n')
   await writeUserJvmArgs(dir3, 8192)
   text = fs.readFileSync(path.join(dir3, 'user_jvm_args.txt'), 'utf8')
-  assert.equal(text.trim(), '-Xmx2G')
+  assert.match(text, /-Xmx2G/)
+  assert.match(text, /-Dmixin\.debug\.verbose=true/)
+  assert.match(text, /-Dmixin\.debug\.export=true/)
 
   fs.rmSync(dir, { recursive: true, force: true })
   fs.rmSync(dir2, { recursive: true, force: true })
