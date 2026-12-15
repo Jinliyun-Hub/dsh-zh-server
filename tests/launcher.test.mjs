@@ -23,8 +23,11 @@ test('ensureServerJar creates a Forge adapter and copies Fabric launchers', asyn
     const first = await ensureServerJar(forge, { loader: 'forge' })
     assert.equal(first.created, true)
     assert.equal(fs.existsSync(path.join(forge, 'server.jar')), true)
+    fs.writeFileSync(path.join(forge, 'server.jar'), Buffer.from('vanilla-server-jar'))
     const again = await ensureServerJar(forge, { loader: 'forge' })
-    assert.equal(again.created, false)
+    assert.equal(again.created, true)
+    assert.equal(again.kind, 'launcher')
+    assert.equal(fs.readFileSync(path.join(forge, 'server.jar')).subarray(0, 4).toString('hex'), '504b0304')
 
     const fabric = path.join(root, 'fabric')
     fs.mkdirSync(fabric, { recursive: true })
