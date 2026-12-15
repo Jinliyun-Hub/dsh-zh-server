@@ -26,7 +26,11 @@ function fakeRequest(url, chunks) {
   return {
     url,
     method: 'POST',
-    headers: {},
+    headers: {
+      host: '127.0.0.1:64969',
+      origin: 'http://127.0.0.1:64969',
+      'x-dsh-zh-server': '1',
+    },
     async *[Symbol.asyncIterator]() {
       for (const chunk of chunks) yield chunk
     },
